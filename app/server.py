@@ -6,7 +6,7 @@ Run from the project root:
 Open: http://localhost:8000/
 
 What it provides:
-  GET  /            upload form (ditamap + .dita topics + article.txt)
+  GET  /            upload form (ditamap + .dita topics + article URL, HTML, or text)
   POST /run         accepts the upload, runs the pipeline, redirects to the
                     generated HTML report
   GET  /runs/<id>/… serves anything inside output/runs/<id>/ so the report
@@ -105,9 +105,9 @@ and give you a parity report.</p>
     <input type="file" name="dita_files" accept=".dita" multiple required>
 
     <label>Updated article — choose ONE source</label>
-    <p class="hint" style="margin: -2px 0 8px;">Either paste a Help Center URL <em>or</em> upload a plain-text article. URL is preferred — it preserves notes, lists, and inline markup.</p>
+    <p class="hint" style="margin: -2px 0 8px;">Paste an article URL, or upload a saved HTML or plain-text article. HTML and URL sources preserve structure and inline markup.</p>
     <input type="url" name="article_url" placeholder="https://help.example.com/answer/..." style="width:100%;padding:8px;border:1px solid #d0d7de;border-radius:6px;font:inherit;margin-bottom:6px;">
-    <input type="file" name="article" accept=".txt">
+    <input type="file" name="article" accept=".txt,.html,.htm">
 
     <label style="display:flex;align-items:flex-start;gap:8px;margin-top:14px;cursor:pointer;font-weight:normal;">
       <input type="checkbox" name="dry_run" value="1" style="margin:3px 0 0;">
@@ -297,14 +297,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             else:
                 article_path = _save_upload(article_uploads[0], inputs_dir)
                 article_text = article_path.read_text(encoding="utf-8")
-                updated_blocks = split_updated_article(article_text)
                 article_source_label = article_path.name
-                # Try to pull the canonical Help Center URL out of the
-                # uploaded HTML so the report header still shows the
-                # live article link even when the writer didn't paste
-                # the URL.
-                from app.article_html_parser import extract_canonical_url
-                article_canonical_url = extract_canonical_url(article_text)
+                if article_path.suffix.lower() in {".html", ".htm"}:
+                    from app.article_html_parser import extract_canonical_url
+
+                    blocks = parse_help_center_html(article_text)
+                    updated_blocks, article_origins = expand_blocks_for_diff(blocks)
+                    article_canonical_url = extract_canonical_url(article_text)
+                else:
+                    updated_blocks = split_updated_article(article_text)
         except Exception:  # noqa: BLE001
             self._serve_error(
                 "Failed to load the updated article.",
@@ -446,6 +447,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         # The article was saved as either article_source.html (URL
         # path or .html upload) or a plain .txt upload.
         article_html = inputs_dir / "article_source.html"
+        uploaded_html_candidates = [
+            p for p in (*inputs_dir.glob("*.html"), *inputs_dir.glob("*.htm"))
+            if p.name != "article_source.html"
+        ]
         article_txt_candidates = [
             p for p in inputs_dir.glob("*.txt")
             if p.name != "patch_report.txt"
@@ -454,6 +459,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if article_html.exists():
                 article_path = article_html
                 article_text = article_html.read_text(
+                    encoding="utf-8", errors="replace",
+                )
+                from app.article_html_parser import (
+                    parse_help_center_html, expand_blocks_for_diff,
+                    extract_canonical_url,
+                )
+                blocks = parse_help_center_html(article_text)
+                updated_blocks, article_origins = expand_blocks_for_diff(blocks)
+                article_canonical_url = extract_canonical_url(article_text)
+                article_source_label = (
+                    article_canonical_url or article_path.name
+                )
+            elif uploaded_html_candidates:
+                article_path = uploaded_html_candidates[0]
+                article_text = article_path.read_text(
                     encoding="utf-8", errors="replace",
                 )
                 from app.article_html_parser import (

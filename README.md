@@ -43,35 +43,46 @@ Each refusal includes a written reason in the report. A SKIPPED REPLACE also sur
 
 ## Quick start
 
-```powershell
-# From the project root
-python app/server.py
-# then open http://localhost:8000/
+Requires Python 3.11 or newer. From the project root, create an environment,
+install the dependencies, and start the local assistant:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+python launcher.py
 ```
 
-Upload:
-- A `.ditamap`
-- Every `.dita` topic the map references
-- Either a Help Center URL **or** a saved `article_source.html`
+The launcher starts the local server and opens `http://localhost:8000/` in your
+browser. Keep the terminal window open while you use the assistant; press
+Ctrl+C there when you are finished. If the browser does not open, visit that URL
+yourself. The upload page links to the writer guide at `/guide`.
 
-The server runs the pipeline, then redirects to a per-run HTML report under `output/runs/<run_id>/outputs/report.html`.
+On the upload page, provide the `.ditamap`, every `.dita` topic it references,
+and one updated article source: paste its URL, upload a saved `.html`/`.htm`
+file, or upload plain text as `.txt`. Select **Dry run** to review the report
+before writing patched topics. Choose **Run migration now** in the report to
+apply the changes. Runs and reports are saved under
+`output/runs/<run_id>/outputs/`.
 
-To point at a Help Center other than the demo default, set `HELP_CENTER_HOST`:
+For an offline text-only run, use the command-line runner:
 
-```powershell
-$env:HELP_CENTER_HOST = "https://help.your-org.com"
-python app/server.py
+```bash
+python -m app.main --map path/to/package.ditamap \
+  --article path/to/updated-article.txt --output output
 ```
+
+The web app fetches a URL you provide, so the machine needs network access to
+that article. Saved HTML and text sources work without fetching a page.
 
 ---
 
 ## Running the tests
 
-```powershell
-python -m unittest tests.test_regression_fixes
-python -m unittest tests.test_html_parser_smoke
-python -m unittest tests.test_normalize_typography
-python -m unittest tests.test_note_prefix
+```bash
+python -m unittest discover -s tests -p "test_regression_fixes.py" -v
+python tests/test_normalize_typography.py
+python tests/test_note_prefix.py
 ```
 
 `test_regression_fixes.py` is the codebase contract — 129 tests pinning every behavior reported during a real beta. If any of them start failing, that's a regression — investigate before merging.
@@ -83,6 +94,7 @@ python -m unittest tests.test_note_prefix
 The team using this tool runs a single PyInstaller-bundled `.exe`. To rebuild:
 
 ```powershell
+python -m pip install pyinstaller
 pyinstaller DitaParityAssistant.spec --clean --noconfirm
 # → dist\DitaParityAssistant.exe
 ```
@@ -122,7 +134,7 @@ schematron/             example style rules (generic demo set)
 information_model/      placeholder for your IM reference docs
 docs/
   DEVELOPMENT.md        lint, CI, build notes
-  WORKING_WITH_COPILOT.md  briefing prompt for AI coding assistants
+  WORKING_WITH_COPILOT.md  optional coding-assistant handoff
 ARCHITECTURE.md         engineering reference — pipeline, modules, rules
 WRITER_GUIDE.md         writer-facing tool guide
 DitaParityAssistant.spec  PyInstaller spec

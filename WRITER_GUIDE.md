@@ -4,11 +4,28 @@ This tool helps you keep DITA topics in sync with their Help Center articles. Wh
 
 Every decision the tool makes follows a rule you can trace in the report. The tool doesn't change anything it isn't sure about. Instead, it tells you what to do.
 
-## Get the tool
+## Start the tool
 
-Build `DitaParityAssistant.exe` from this repo (see [README.md](README.md)) or download a release. It's a single file — about 14 MB. You don't install anything. You can keep it on your desktop, a shared drive, or OneDrive.
+On Windows, double-click `DitaParityAssistant.exe` if your team has provided
+the packaged app. To build it, follow [README.md](README.md). The executable
+does not need a separate Python installation.
 
-The first time you run it, Windows might show **"Windows protected your PC."** Select **More info**, then **Run anyway**. After the first time, the warning won't appear again.
+To run from this repository, install Python 3.11 or newer, open a terminal in
+the project folder, and run:
+
+```bash
+python -m pip install -r requirements.txt
+python launcher.py
+```
+
+The launcher starts the local server and opens `http://localhost:8000/` in your
+browser. Keep the terminal or executable window open while using the tool. If
+the browser does not open, visit that address yourself. The upload page links
+to these instructions at `/guide`.
+
+The first time you run the executable, Windows might show **"Windows
+protected your PC."** Select **More info**, then **Run anyway** if your
+organization allows it.
 
 ## When to use this tool
 
@@ -28,16 +45,16 @@ Gather these files for the article you want to update:
 
 - The DITA map (`.ditamap`).
 - Every DITA topic (`.dita`) the map references.
-- The Help Center URL for the updated article — or a saved copy of the article HTML.
+- The updated article URL, a saved `.html`/`.htm` file, or a plain-text `.txt` file.
 
 ## Run a migration
 
-1. Double-click **DitaParityAssistant.exe**.
+1. Start the assistant using the executable or the repository steps above.
 2. A small black window opens with the message *"Your browser should open automatically in a moment."* Leave this window open while you use the tool.
 3. Your browser opens to the upload page. (If it doesn't, copy the URL the window shows — usually `http://localhost:8000/` — and paste it into your browser.)
 4. Upload your DITA map.
 5. Upload all DITA topic files.
-6. Paste the Help Center URL for the updated article. (If you have an HTML file instead, leave the URL blank and upload the file.)
+6. Paste the article URL, or leave it blank and upload a saved HTML or plain-text file.
 7. Select **Dry run** if you want to review the report before any `.dita` files are written. Recommended.
 8. Select **Run migration**.
 
