@@ -2,8 +2,6 @@
 
 A **deterministic**, **AI-free** tool that keeps DITA topics in sync with their HTML source articles. When a Help Center article gets edited, this tool finds the prose changes, applies the safe ones back into the converted DITA, and refuses anything it can't verify — with a written reason in the report.
 
-> **About this portfolio copy.** This repository is a sanitized snapshot of a tool built for a technical-writing team. Internal brand references, proprietary Schematron rules, and internal-only documents have been replaced with generic placeholders so the engineering can stand on its own. The 129-test regression suite, the safety architecture, and the diff/patch engines are intact.
-
 ---
 
 ## Why this exists
