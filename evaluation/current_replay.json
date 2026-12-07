@@ -1,0 +1,240 @@
+{
+  "dataset": "writer-approved historical runs",
+  "writer_approval": "all reported changes were approved by the writers",
+  "runs": [
+    {
+      "run_id": "20260610_145635_0180db",
+      "reference": {
+        "total": 30,
+        "applied": 21,
+        "skipped": 8,
+        "detected": 0,
+        "map_edits": 1,
+        "warnings": 0,
+        "files_written": 3
+      },
+      "replay": {
+        "total": 33,
+        "applied": 31,
+        "skipped": 0,
+        "detected": 1,
+        "map_edits": 1,
+        "warnings": 3,
+        "files_written": 4
+      },
+      "counts_match": false,
+      "expected_dita_outputs": [
+        "Mobile.dita",
+        "Personalize_invitations_to_connect.dita",
+        "post-tab_content.dita"
+      ],
+      "replayed_dita_outputs": [
+        "Desktop.dita",
+        "Mobile.dita",
+        "Personalize_invitations_to_connect.dita",
+        "post-tab_content.dita"
+      ],
+      "xml_matches": {
+        "Mobile.dita": false,
+        "Personalize_invitations_to_connect.dita": false,
+        "post-tab_content.dita": false
+      },
+      "missing_outputs": [],
+      "unexpected_outputs": [
+        "Desktop.dita"
+      ],
+      "in_sync": false,
+      "needs_review": true
+    },
+    {
+      "run_id": "20260610_164146_271390",
+      "reference": {
+        "total": 20,
+        "applied": 7,
+        "skipped": 7,
+        "detected": 5,
+        "map_edits": 1,
+        "warnings": 0,
+        "files_written": 1
+      },
+      "replay": {
+        "total": 10,
+        "applied": 6,
+        "skipped": 0,
+        "detected": 2,
+        "map_edits": 2,
+        "warnings": 4,
+        "files_written": 4
+      },
+      "counts_match": false,
+      "expected_dita_outputs": [
+        "Notes.dita"
+      ],
+      "replayed_dita_outputs": [
+        "Desktop.dita",
+        "Mobile.dita",
+        "To_reply_to_a_comment.dita",
+        "To_reply_to_a_comment1.dita"
+      ],
+      "xml_matches": {},
+      "missing_outputs": [
+        "Notes.dita"
+      ],
+      "unexpected_outputs": [
+        "Desktop.dita",
+        "Mobile.dita",
+        "To_reply_to_a_comment.dita",
+        "To_reply_to_a_comment1.dita"
+      ],
+      "in_sync": false,
+      "needs_review": true
+    },
+    {
+      "run_id": "20260610_170353_bbae5a",
+      "reference": {
+        "total": 9,
+        "applied": 2,
+        "skipped": 4,
+        "detected": 2,
+        "map_edits": 1,
+        "warnings": 0,
+        "files_written": 1
+      },
+      "replay": {
+        "total": 6,
+        "applied": 3,
+        "skipped": 1,
+        "detected": 0,
+        "map_edits": 2,
+        "warnings": 2,
+        "files_written": 3
+      },
+      "counts_match": false,
+      "expected_dita_outputs": [
+        "Add_a_custom_call-to-action_to_your_ExampleCo_Page.dita"
+      ],
+      "replayed_dita_outputs": [
+        "Add_a_custom_call-to-action_to_your_ExampleCo_Page.dita",
+        "Desktop.dita",
+        "Mobile.dita"
+      ],
+      "xml_matches": {
+        "Add_a_custom_call-to-action_to_your_ExampleCo_Page.dita": false
+      },
+      "missing_outputs": [],
+      "unexpected_outputs": [
+        "Desktop.dita",
+        "Mobile.dita"
+      ],
+      "in_sync": false,
+      "needs_review": true
+    },
+    {
+      "run_id": "20260611_132030_9f92e8",
+      "reference": {
+        "total": 15,
+        "applied": 1,
+        "skipped": 6,
+        "detected": 7,
+        "map_edits": 1,
+        "warnings": 1,
+        "files_written": 1
+      },
+      "replay": {
+        "total": 4,
+        "applied": 3,
+        "skipped": 0,
+        "detected": 0,
+        "map_edits": 1,
+        "warnings": 0,
+        "files_written": 2
+      },
+      "counts_match": false,
+      "expected_dita_outputs": [
+        "Mobile.dita"
+      ],
+      "replayed_dita_outputs": [
+        "Desktop.dita",
+        "Mobile.dita"
+      ],
+      "xml_matches": {
+        "Mobile.dita": true
+      },
+      "missing_outputs": [],
+      "unexpected_outputs": [
+        "Desktop.dita"
+      ],
+      "in_sync": false,
+      "needs_review": true
+    },
+    {
+      "run_id": "20260612_104609_121476",
+      "reference": {
+        "total": 12,
+        "applied": 10,
+        "skipped": 2,
+        "detected": 0,
+        "map_edits": 0,
+        "warnings": 4,
+        "files_written": 5
+      },
+      "replay": {
+        "total": 15,
+        "applied": 12,
+        "skipped": 2,
+        "detected": 1,
+        "map_edits": 0,
+        "warnings": 5,
+        "files_written": 5
+      },
+      "counts_match": false,
+      "expected_dita_outputs": [
+        "Can_I_share_these_benefits_free_trial_with_others.dita",
+        "Do_I_need_to_pay_an_additional_amount_to_access_th.dita",
+        "How_can_I_access_free_trials_offered_for.dita",
+        "Premium_partner_benefits_FAQ.dita",
+        "What_if_I_am_already_a_Premium_subscriber.dita"
+      ],
+      "replayed_dita_outputs": [
+        "Can_I_share_these_benefits_free_trial_with_others.dita",
+        "Do_I_need_to_pay_an_additional_amount_to_access_th.dita",
+        "How_can_I_access_free_trials_offered_for.dita",
+        "Premium_partner_benefits_FAQ.dita",
+        "What_if_I_am_already_a_Premium_subscriber.dita"
+      ],
+      "xml_matches": {
+        "Can_I_share_these_benefits_free_trial_with_others.dita": true,
+        "Do_I_need_to_pay_an_additional_amount_to_access_th.dita": true,
+        "How_can_I_access_free_trials_offered_for.dita": true,
+        "Premium_partner_benefits_FAQ.dita": false,
+        "What_if_I_am_already_a_Premium_subscriber.dita": false
+      },
+      "missing_outputs": [],
+      "unexpected_outputs": [],
+      "in_sync": false,
+      "needs_review": true
+    }
+  ],
+  "runs_checked": 5,
+  "runs_in_sync": 0,
+  "runs_needing_review": 5,
+  "reference_totals": {
+    "total": 86,
+    "applied": 41,
+    "skipped": 27,
+    "detected": 14,
+    "map_edits": 4,
+    "warnings": 5,
+    "files_written": 11
+  },
+  "replay_totals": {
+    "total": 68,
+    "applied": 55,
+    "skipped": 3,
+    "detected": 4,
+    "map_edits": 6,
+    "warnings": 14,
+    "files_written": 18
+  },
+  "replay_auto_apply_rate_pct": 80.9
+}
