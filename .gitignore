@@ -49,3 +49,6 @@ Thumbs.db
 .env.local
 *.key
 *.pem
+
+# Run bundles stay local
+output/

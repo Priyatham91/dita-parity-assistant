@@ -4,6 +4,10 @@ This folder contains a replay check for the five historical run bundles whose
 reported changes were approved by the writers. It uses each run's saved DITA
 map, article HTML, patch report, and output topics as the reference record.
 
+The run bundles contain real customer-facing articles, so they aren't included
+in this public repository. The script and the results below are kept as a
+record of the evaluation.
+
 From the repository root, run:
 
 ```bash

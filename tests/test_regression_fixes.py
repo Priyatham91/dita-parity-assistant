@@ -29,6 +29,8 @@ def _run(fixture_run_id: str, ditamap_name: str):
     """Run the full pipeline against a preserved-fixture run. Returns
     (report, publication, article_blocks)."""
     inputs = PROJECT_ROOT / "output" / "runs" / fixture_run_id / "inputs"
+    if not inputs.exists():
+        raise unittest.SkipTest("private fixture run not included in the public repository")
     ditamap = inputs / ditamap_name
     article_html = (inputs / "article_source.html").read_text(encoding="utf-8")
     article_blocks_full = parse_help_center_html(article_html)
@@ -299,6 +301,8 @@ class DryRunLeavesNoDitaFiles(unittest.TestCase):
         # full pipeline including the post-render cleanup that lives
         # in server.py / main.py.
         inputs = PROJECT_ROOT / "output" / "runs" / "20260610_145635_0180db" / "inputs"
+        if not inputs.exists():
+            self.skipTest("private fixture run not included in the public repository")
         ditamap = inputs / "Personalize_invitations_to_connect.ditamap"
         article_html = (inputs / "article_source.html").read_text(encoding="utf-8")
         article_blocks_full = parse_help_center_html(article_html)
